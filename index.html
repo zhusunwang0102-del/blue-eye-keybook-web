@@ -16,10 +16,7 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23121a2a' d='M12 24 9 7l15 10a28 28 0 0 1 16 0L55 7l-3 17a25 25 0 1 1-40 0Z'/%3E%3Cellipse cx='23' cy='31' rx='5' ry='7' fill='%234aa8ff'/%3E%3Cellipse cx='41' cy='31' rx='5' ry='7' fill='%234aa8ff'/%3E%3Cpath stroke='%23fff' stroke-width='2' stroke-linecap='round' d='m30 42 2 2 2-2'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./features.css" />
-    <link rel="stylesheet" href="./web.css" />
-    <link rel="stylesheet" href="./model-status.css" />
+      <link rel="stylesheet" href="./assets/app-722de6a649c62135.css" />
   </head>
   <body>
     <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -96,10 +93,7 @@
         <a class="lock-manual-link" data-open-manual href="./manual/index.html" target="_blank" rel="noopener">第一次使用？查看使用手册</a>
         <div class="web-welcome" data-web-only hidden>
           <p><strong>网页版 · 无需注册</strong><br>在当前设备加密保存网址、令牌和备注。</p>
-          <div class="web-release-actions">
-            <button type="button" class="secondary-button" data-web-install><svg aria-hidden="true"><use href="#i-phone"></use></svg>添加到主屏幕</button>
-            <button type="button" class="secondary-button" data-web-update hidden>蓝瞳有新版 · 更新</button>
-          </div>
+          <div class="web-release-actions"><button type="button" class="secondary-button" data-web-install><svg aria-hidden="true"><use href="#i-phone"></use></svg>添加到主屏幕</button><button type="button" class="secondary-button" data-web-update hidden>蓝瞳有新版 · 更新</button></div>
         </div>
       </div>
     </section>
@@ -127,6 +121,7 @@
               <span aria-hidden="true">帮助</span>
             </a>
             <button id="settings-button" class="icon-button" type="button" aria-label="设置">
+              <span id="settings-update-dot" class="app-update-dot" hidden aria-hidden="true"></span>
               <svg aria-hidden="true"><use href="#i-settings"></use></svg>
             </button>
             <button id="lock-button" class="icon-button" type="button" aria-label="立即锁定">
@@ -200,11 +195,12 @@
 
       <section id="overview-page" class="main-content overview-page" aria-labelledby="overview-title" hidden>
         <header class="overview-heading">
-          <div><button id="overview-back" class="text-button" type="button">‹ 站点</button><h2 id="overview-title">余额总览</h2></div>
-          <div class="overview-query-actions">
+          <div class="overview-title-row"><button id="overview-back" class="icon-button" type="button" aria-label="返回站点" title="返回站点"><svg aria-hidden="true"><use href="#i-chevron-right"></use></svg></button><h2 id="overview-title">余额总览</h2></div>
+          <div id="overview-account-actions" class="overview-query-actions">
             <button id="overview-enable-all" class="secondary-button" type="button">全部开启</button>
             <button id="overview-refresh" class="secondary-button" type="button"><svg aria-hidden="true"><use href="#i-refresh"></use></svg><span>刷新账户</span></button>
           </div>
+          <div id="overview-token-actions" class="overview-query-actions" hidden></div>
         </header>
         <div class="overview-metrics">
           <div><span>全部站点</span><strong id="overview-count-sites">0</strong></div>
@@ -244,6 +240,8 @@
         </details>
         <div id="overview-totals" class="overview-totals" aria-label="分单位缓存小计"></div>
         <p id="overview-caveat" class="overview-note">缓存仅供参考；不同单位分别比较，不作汇率换算。有余额不代表接口可用。</p>
+        <div id="overview-query-progress" hidden></div>
+        <section id="overview-token-queries" class="query-token-overview" aria-label="各站令牌查询" hidden></section>
         <div id="overview-rows" class="overview-rows" aria-live="polite"></div>
       </section>
 
@@ -311,7 +309,7 @@
             <input id="model-status-global-keyword" type="search" maxlength="120" placeholder="模型名或片段，如 opus 4 8" aria-label="搜索模型名或片段" autocomplete="off" spellcheck="false" />
           </label>
           <button id="model-status-global-run" class="primary-button" type="submit">搜索</button>
-          <button id="model-status-global-stop" class="ghost-button" type="button" hidden>停止</button>
+          <button id="model-status-global-stop" class="ghost-button" type="button" hidden>暂停</button>
         </div>
         <details id="model-status-global-options" class="model-status-global-options">
           <summary>筛选与排序 <span id="model-status-global-active"></span></summary>
@@ -663,10 +661,7 @@
           <p class="section-hint">网址、令牌、标签、备注和推荐都在本机处理。换设备可导出、载入加密备份；不同浏览器的密钥簿分别保存。</p>
           <p class="section-hint">网页版可查看备份中已有的余额和历史金额。实时余额、用量查询与指纹解锁目前需使用 Android App。</p>
           <p id="web-offline-state" class="section-hint" role="status">正在准备离线资源…</p>
-          <div class="web-release-actions">
-            <button id="web-check-update-button" class="secondary-button" type="button" hidden>检查更新</button>
-            <button id="web-update-button" class="secondary-button" type="button" data-web-update hidden>更新蓝瞳</button>
-          </div>
+          <div class="web-release-actions"><button id="web-check-update-button" class="secondary-button" type="button" hidden>检查更新</button><button id="web-update-button" class="secondary-button" type="button" data-web-update hidden>更新蓝瞳</button></div>
         </section>
 
         <section class="settings-section">
@@ -729,6 +724,11 @@
             <span><strong>使用手册</strong><small>基础与进阶教程 · 离线阅读</small></span>
             <svg class="settings-chevron" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
           </a>
+          <button id="android-update-button" class="settings-action" type="button" hidden>
+            <span class="settings-action-icon"><svg aria-hidden="true"><use href="#i-download"></use></svg></span>
+            <span><strong>检查应用更新<span id="app-update-row-dot" class="app-update-dot" hidden aria-hidden="true"></span></strong><small>查看版本状态和更新说明</small></span>
+            <svg class="settings-chevron" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+          </button>
           <p class="section-hint">蓝瞳密钥簿 · 竹笋。有问题联系竹笋，欢迎反馈。</p>
         </section>
 
@@ -739,7 +739,7 @@
             <span><strong id="settings-token-count">0</strong> 令牌</span>
           </div>
           <p>记录保存在本机加密存储中。开启余额查询后，凭证仅发送到你确认的站点；清理应用或浏览器数据前，请先导出备份。</p>
-          <p class="app-version" data-version="2.2.1">蓝瞳密钥簿 2.2.1 · 小黑猫替你收好每一把钥匙</p>
+          <p class="app-version" data-version="2.3.6">蓝瞳密钥簿 2.3.6 · 小黑猫替你收好每一把钥匙</p>
         </section>
         </div>
       </form>
@@ -967,7 +967,7 @@
     <dialog id="web-install-dialog" class="sheet-dialog web-panel-dialog" aria-labelledby="web-install-title">
       <div class="web-dialog-layout">
         <header class="dialog-header"><div><p class="dialog-kicker">随时打开你的密钥簿</p><h2 id="web-install-title">添加到主屏幕</h2></div><button class="icon-button" type="button" data-web-close="web-install-dialog" aria-label="关闭桌面添加说明"><svg aria-hidden="true"><use href="#i-x"></use></svg></button></header>
-        <div class="web-dialog-body"><p id="web-install-description"></p><ol id="web-install-steps" class="web-install-steps"></ol><button id="web-install-now" class="primary-button full-button" type="button" hidden>添加到桌面</button><p id="web-install-status" class="section-hint" role="status"></p><p class="section-hint">建议先添加到桌面，再创建密钥簿。已有密钥簿可在原入口导出加密备份，再从桌面图标打开并载入。</p></div>
+        <div class="web-dialog-body"><p id="web-install-description"></p><ol id="web-install-steps" class="web-install-steps"></ol><button id="web-install-now" class="primary-button full-button" type="button" hidden>添加到桌面</button><p id="web-install-status" class="section-hint" role="status"></p><p class="section-hint">建议先添加到桌面，再创建密钥簿或载入备份。已有资料可通过加密备份转移到桌面版。</p></div>
       </div>
     </dialog>
     <dialog id="web-copy-dialog" class="sheet-dialog web-panel-dialog" aria-labelledby="web-copy-title">
@@ -982,9 +982,19 @@
         <div class="web-dialog-body"><p id="web-save-filename" class="web-save-filename"></p><div class="web-save-actions"><button id="web-save-share" class="primary-button" type="button" hidden>分享 / 保存到文件</button><button id="web-save-download" class="secondary-button" type="button">下载文件</button><a id="web-save-open" class="ghost-button" target="_blank" rel="noopener">打开文件</a></div><p id="web-save-status" class="section-hint" role="status">图片也可点“打开文件”后长按保存。TXT、ZIP 和备份请选择下载，或在系统分享中保存到“文件”。</p></div>
       </div>
     </dialog>
-    <script src="./web.js" defer></script>
-    <script src="./features.js" defer></script>
-    <script src="./model-status.js" defer></script>
-    <script src="./app.js" defer></script>
+    <dialog id="app-update-dialog" class="sheet-dialog app-update-dialog" aria-labelledby="app-update-title">
+      <div class="app-update-layout">
+        <header class="dialog-header"><h2 id="app-update-title">检查应用更新</h2><button id="app-update-close" class="icon-button" type="button" aria-label="关闭更新检查"><svg aria-hidden="true"><use href="#i-x"></use></svg></button></header>
+        <div class="app-update-body">
+          <p id="app-update-status" class="app-update-status" role="status" aria-live="polite">尚未检查</p>
+          <p id="app-update-message"></p><progress id="app-update-progress" aria-label="正在检查更新" hidden></progress>
+          <div class="app-update-versions"><span>当前版本<strong id="app-update-installed">—</strong></span><span>线上版本<strong id="app-update-latest">尚未获取</strong></span></div>
+          <p id="app-update-time" class="section-hint"></p>
+          <section id="app-update-notes-section" hidden><h3>更新说明</h3><ul id="app-update-notes"></ul></section>
+        </div>
+        <footer class="app-update-actions"><button id="app-update-retry" class="secondary-button" type="button">检查更新</button><button id="app-update-download" class="primary-button" type="button" hidden>下载新版</button></footer>
+      </div>
+    </dialog>
+      <script src="./assets/app-4688854d7960583a.js" defer></script>
   </body>
 </html>
