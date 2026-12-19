@@ -16,7 +16,7 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23121a2a' d='M12 24 9 7l15 10a28 28 0 0 1 16 0L55 7l-3 17a25 25 0 1 1-40 0Z'/%3E%3Cellipse cx='23' cy='31' rx='5' ry='7' fill='%234aa8ff'/%3E%3Cellipse cx='41' cy='31' rx='5' ry='7' fill='%234aa8ff'/%3E%3Cpath stroke='%23fff' stroke-width='2' stroke-linecap='round' d='m30 42 2 2 2-2'/%3E%3C/svg%3E"
     />
-      <link rel="stylesheet" href="./assets/app-1dd555957be92636.css" />
+      <link rel="stylesheet" href="./assets/app-2d1dff68689b86f3.css" />
   </head>
   <body>
     <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -375,6 +375,7 @@
         <div class="model-status-notes" role="status">
           <p id="model-status-notice"></p><p id="model-status-time"></p>
         </div>
+        <button class="secondary-button" type="button" id="model-status-market-login" hidden>登录模型广场</button>
         <div class="model-status-list" id="model-status-rows"></div>
         <details class="model-status-settings" id="model-status-settings">
           <summary>添加模型广场或公开监控页</summary>
@@ -547,6 +548,7 @@
             </button>
           </div>
           <div id="token-editor-list" class="token-editor-list"></div>
+          <p class="section-hint">只保存 HTTPS 站点网址或查看钱包时，令牌可以留空。</p>
         </div>
 
         <label class="check-row">
@@ -741,7 +743,7 @@
             <span><strong id="settings-token-count">0</strong> 令牌</span>
           </div>
           <p>记录保存在本机加密存储中。开启余额查询后，凭证仅发送到你确认的站点；清理应用或浏览器数据前，请先导出备份。</p>
-          <p class="app-version" data-version="2.3.13">蓝瞳密钥簿 2.3.13 · 小黑猫替你收好每一把钥匙</p>
+          <p class="app-version" data-version="2.3.18">蓝瞳密钥簿 2.3.18 · 小黑猫替你收好每一把钥匙</p>
         </section>
         </div>
       </form>
@@ -756,13 +758,13 @@
           <div><span>历史请求数</span><strong id="activity-requests">尚未查询</strong></div>
         </div>
         <p id="activity-summary-note" class="overview-note"></p>
-        <div class="activity-permission"><p id="activity-permission-note" class="overview-note"></p><div><button id="activity-enable" class="secondary-button" type="button">启用并查询</button><button id="activity-configure" class="secondary-button" type="button">配置账户查询</button><button id="activity-disable" class="text-button" type="button" hidden>关闭历史查询</button></div></div>
+        <div class="activity-permission"><p id="activity-permission-note" class="overview-note"></p><div><button id="activity-enable" class="secondary-button" type="button">启用并查询</button><button id="activity-configure" class="secondary-button" type="button">配置账户查询</button><button id="activity-login" class="secondary-button" type="button" hidden>登录站点</button><button id="activity-disable" class="text-button" type="button" hidden>关闭历史查询</button></div></div>
         <div class="activity-tabs" role="group" aria-label="站点历史类型"><button type="button" data-activity-tab="logs" aria-pressed="true">使用日志</button><button type="button" data-activity-tab="recharges" aria-pressed="false">充值 / 入账</button><button type="button" data-activity-tab="orders" aria-pressed="false">支付订单</button></div>
         <form id="activity-form">
           <details class="activity-filters"><summary>筛选条件</summary>
             <div id="activity-log-filters" class="activity-filter-grid">
               <label>日期范围<select id="activity-range"><option value="today">今天</option><option value="7" selected>近 7 天</option><option value="30">近 30 天</option><option value="all">站点可查范围</option><option value="custom">自选日期</option></select></label>
-              <label id="activity-type-field">日志类型<select id="activity-type"><option value="0">全部类型</option><option value="2">消耗</option><option value="1">充值 / 入账</option><option value="5">系统 / 签到</option><option value="6">退款</option><option value="4">错误</option><option value="3">管理</option></select></label>
+              <label id="activity-type-field">日志类型<select id="activity-type"><option value="0">全部类型</option><option value="2">消耗</option><option value="1">充值 / 入账</option><option value="4">系统 / 签到</option><option value="6">退款</option><option value="5">错误</option><option value="3">管理</option><option value="7">登录</option></select></label>
               <div id="activity-date-fields" class="activity-date-fields" hidden><label>起始日期<input id="activity-start" type="date" /></label><label>结束日期<input id="activity-end" type="date" /></label></div>
               <label>模型名称<span class="clearable-input-wrap"><input id="activity-model" maxlength="100" autocomplete="off" placeholder="可选" /><button class="field-clear-button" type="button" data-clear-target="activity-model" aria-label="清空模型筛选"><svg aria-hidden="true"><use href="#i-x"></use></svg></button></span></label>
               <label>令牌备注<span class="clearable-input-wrap"><input id="activity-token" maxlength="100" autocomplete="off" placeholder="可选，不填密钥" /><button class="field-clear-button" type="button" data-clear-target="activity-token" aria-label="清空令牌备注筛选"><svg aria-hidden="true"><use href="#i-x"></use></svg></button></span></label>
@@ -998,6 +1000,6 @@
         <footer class="app-update-actions"><button id="app-update-done" class="secondary-button" type="button">返回</button><button id="app-update-retry" class="secondary-button" type="button">检查更新</button><button id="app-update-web-check" class="secondary-button" type="button" hidden>检查网页更新</button><button class="primary-button" type="button" data-web-update hidden>更新网页版</button><button id="app-update-download" class="primary-button" type="button" hidden>下载新版</button></footer>
       </div>
     </dialog>
-      <script src="./assets/app-c0cbae726c66d99d.js" defer></script>
+      <script src="./assets/app-a714775a1a1d64cf.js" defer></script>
   </body>
 </html>
